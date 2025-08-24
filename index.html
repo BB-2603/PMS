@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Imarticus Trading Platform</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-logo">Imarticus Trading</h1>
+                <ul class="nav-menu">
+                    <li>
+                        <a href="index.html" class="active">Trading</a>
+                    </li>
+                    <li>
+                        <a href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li>
+                        <a href="#" id="clientName">John Doe</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <div class="container">
+            <section class="market-overview">
+                <h2>Market Overview</h2>
+                <div class="market-ticker" id="marketTicker">
+                    <!-- Market data will be populated here --></div>
+            </section>
+            <section class="available-stocks">
+                <h2>Available Stocks to Trade</h2>
+                <div class="stock-grid" id="stockGrid">
+                    <!-- Stock cards will be populated here --></div>
+            </section>
+            <section class="quick-trade">
+                <h2>Quick Trade</h2>
+                <div class="trade-panel">
+                    <form id="quickTradeForm">
+                        <div class="trade-row">
+                            <div class="form-group">
+                                <label>Stock Symbol:</label>
+                                <select id="stockSymbol" required>
+                                    <option value="">Select Stock</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Action:</label>
+                                <select id="tradeAction" required>
+                                    <option value="buy">Buy</option>
+                                    <option value="sell">Sell</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="trade-row">
+                            <div class="form-group">
+                                <label>Quantity:</label>
+                                <input
+                                    type="number"
+                                    id="tradeQuantity"
+                                    min="1"
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label>Price per Share:</label>
+                                <input
+                                    type="number"
+                                    id="tradePrice"
+                                    step="0.01"
+                                    min="0.01"
+                                    required
+                                >
+                            </div>
+                        </div>
+                        <div class="trade-row">
+                            <div class="form-group">
+                                <label>Trade Date:</label>
+                                <input type="date" id="tradeDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Order Type:</label>
+                                <select id="orderType">
+                                    <option value="market">Market Order</option>
+                                    <option value="limit">Limit Order</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="trade-summary">
+                            <h3>Trade Summary</h3>
+                            <p>
+                                Total Value: $
+                                <span id="totalValue">0.00</span>
+                            </p>
+                            <p>
+                                Commission: $
+                                <span id="commission">9.95</span>
+                            </p>
+                            <p>
+                                Net Amount: $
+                                <span id="netAmount">0.00</span>
+                            </p>
+                        </div>
+                        <button type="submit" class="trade-btn">Execute Trade</button>
+                    </form>
+                </div>
+            </section>
+            <section class="recent-trades">
+                <h2>Recent Trades</h2>
+                <table id="recentTradesTable">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Symbol</th>
+                            <th>Action</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentTradesBody"></tbody>
+                </table>
+            </section>
+        </div>
+        <script src="script.js"></script>
+        <script src="trading.js"></script>
+    </body>
+</html>

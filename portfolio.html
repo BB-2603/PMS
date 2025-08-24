@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>UBS Portfolio Dashboard</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-logo">UBS Portfolio</h1>
+                <ul class="nav-menu">
+                    <li>
+                        <a href="index.html">Trading</a>
+                    </li>
+                    <li>
+                        <a href="portfolio.html" class="active">Portfolio</a>
+                    </li>
+                    <li>
+                        <a href="#" id="clientName">John Doe</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <div class="container">
+            <section class="portfolio-summary">
+                <h2>Portfolio Summary</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3>Total Portfolio Value</h3>
+                        <p class="value" id="totalPortfolioValue">$0.00</p>
+                        <small>Last updated:
+                            <span id="lastUpdated"></span>
+                        </small>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Total Gain/Loss</h3>
+                        <p class="value" id="totalGainLoss">$0.00</p>
+                        <small>Return:
+                            <span id="totalReturn">0.00%</span>
+                        </small>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Day's Change</h3>
+                        <p class="value" id="dayChange">$0.00</p>
+                        <small>Change:
+                            <span id="dayChangePercent">0.00%</span>
+                        </small>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Available Cash</h3>
+                        <p class="value" id="availableCash">$50,000.00</p>
+                        <small>Buying Power</small>
+                    </div>
+                </div>
+            </section>
+            <section class="current-holdings">
+                <h2>Current Holdings</h2>
+                <div class="holdings-controls">
+                    <button onclick="refreshPrices()" class="refresh-btn">Refresh Prices</button>
+                    <span class="auto-refresh">Auto-refresh:
+                        <span id="refreshCountdown">30</span>s</span>
+                </div>
+                <table id="holdingsTable">
+                    <thead>
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Company</th>
+                            <th>Shares</th>
+                            <th>Avg Cost</th>
+                            <th>Current Price</th>
+                            <th>Market Value</th>
+                            <th>Gain/Loss</th>
+                            <th>Return %</th>
+                            <th>Day Change</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="holdingsBody"></tbody>
+                </table>
+            </section>
+            <section class="cash-positions">
+                <h2>Cash Positions</h2>
+                <div class="currency-grid">
+                    <div class="currency-card">
+                        <h4>USD</h4>
+                        <p id="usdBalance">$50,000.00</p>
+                        <small>United States Dollar</small>
+                    </div>
+                    <div class="currency-card">
+                        <h4>EUR</h4>
+                        <p id="eurBalance">€0.00</p>
+                        <small>Euro</small>
+                    </div>
+                    <div class="currency-card">
+                        <h4>GBP</h4>
+                        <p id="gbpBalance">£0.00</p>
+                        <small>British Pound</small>
+                    </div>
+                    <div class="currency-card">
+                        <h4>JPY</h4>
+                        <p id="jpyBalance">¥0</p>
+                        <small>Japanese Yen</small>
+                    </div>
+                </div>
+            </section>
+            <section class="risk-analytics">
+                <h2>Risk Analytics</h2>
+                <div class="risk-grid">
+                    <div class="risk-metric">
+                        <h4>Portfolio Beta</h4>
+                        <p class="metric-value" id="portfolioBeta">1.23</p>
+                        <small>vs S&P 500</small>
+                    </div>
+                    <div class="risk-metric">
+                        <h4>Sharpe Ratio</h4>
+                        <p class="metric-value" id="sharpeRatio">1.18</p>
+                        <small>Risk-adjusted return</small>
+                    </div>
+                    <div class="risk-metric">
+                        <h4>Portfolio Delta</h4>
+                        <p class="metric-value" id="portfolioDelta">0.65</p>
+                        <small>Price sensitivity</small>
+                    </div>
+                    <div class="risk-metric">
+                        <h4>VaR (95%)</h4>
+                        <p class="metric-value negative" id="valueAtRisk">-$2,400</p>
+                        <small>1-day risk estimate</small>
+                    </div>
+                </div>
+            </section>
+            <section class="performance-benchmark">
+                <h2>Performance vs Benchmarks</h2>
+                <div class="benchmark-controls">
+                    <label>Time Period:</label>
+                    <select id="benchmarkPeriod" onchange="updateBenchmarks()">
+                        <option value="1d">1 Day</option>
+                        <option value="1w">1 Week</option>
+                        <option value="1m">1 Month</option>
+                        <option value="3m" selected>3 Months</option>
+                        <option value="6m">6 Months</option>
+                        <option value="1y">1 Year</option>
+                    </select>
+                </div>
+                <table class="benchmark-table">
+                    <thead>
+                        <tr>
+                            <th>Index</th>
+                            <th>Performance</th>
+                            <th>vs Portfolio</th>
+                            <th>Correlation</th>
+                        </tr>
+                    </thead>
+                    <tbody id="benchmarkBody"></tbody>
+                </table>
+            </section>
+        </div>
+        <script src="script.js"></script>
+        <script src="portfolio.js"></script>
+    </body>
+</html>
