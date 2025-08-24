@@ -3,13 +3,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>UBS Portfolio Dashboard</title>
+        <title>Portfolio Dashboard</title>
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
         <nav class="navbar">
             <div class="nav-container">
-                <h1 class="nav-logo">UBS Portfolio</h1>
+                <h1 class="nav-logo">Portfolio</h1>
                 <ul class="nav-menu">
                     <li>
                         <a href="index.html">Trading</a>
@@ -30,21 +30,24 @@
                     <div class="summary-card">
                         <h3>Total Portfolio Value</h3>
                         <p class="value" id="totalPortfolioValue">$0.00</p>
-                        <small>Last updated:
+                        <small>
+                            Last updated:
                             <span id="lastUpdated"></span>
                         </small>
                     </div>
                     <div class="summary-card">
                         <h3>Total Gain/Loss</h3>
                         <p class="value" id="totalGainLoss">$0.00</p>
-                        <small>Return:
+                        <small>
+                            Return:
                             <span id="totalReturn">0.00%</span>
                         </small>
                     </div>
                     <div class="summary-card">
                         <h3>Day's Change</h3>
                         <p class="value" id="dayChange">$0.00</p>
-                        <small>Change:
+                        <small>
+                            Change:
                             <span id="dayChangePercent">0.00%</span>
                         </small>
                     </div>
@@ -59,7 +62,8 @@
                 <h2>Current Holdings</h2>
                 <div class="holdings-controls">
                     <button onclick="refreshPrices()" class="refresh-btn">Refresh Prices</button>
-                    <span class="auto-refresh">Auto-refresh:
+                    <span class="auto-refresh">
+                        Auto-refresh:
                         <span id="refreshCountdown">30</span>s</span>
                 </div>
                 <table id="holdingsTable">

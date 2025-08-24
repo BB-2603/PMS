@@ -310,3 +310,17 @@ statusStyles.textContent = `
     }
 `;
 document.head.appendChild(statusStyles);
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (window.location.pathname.includes('index.html') || 
+        window.location.pathname.endsWith('/') ||
+        window.location.pathname.includes('Portfolio-Reporting') && !window.location.pathname.includes('portfolio.html')) {
+        initTradingPage();
+    }
+});
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTradingPage);
+} else {
+    initTradingPage();
+}
